@@ -1,5 +1,7 @@
 # Evidence Grounded RAG — project handoff
 
+> **21 Dec 2026:** superseded as the entry point by [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md). Statements below that the repository is unpublished are historical; it has been public since 16 Oct 2026.
+
 Prepared October 16, 2026. This document describes the standalone local repository.
 Read this and `rag_demo/README.md` before resuming. It is not production sign-off or
 a complete security certification.

@@ -1,0 +1,63 @@
+# Evidence-Grounded RAG — project handoff
+
+**Last updated: 21 December 2026.** Start here. The long session record [RAG_PROJECT_HANDOFF.md](RAG_PROJECT_HANDOFF.md) (Oct 2026) and the operator guide [rag_demo/README.md](../rag_demo/README.md) hold the detail. Where they disagree with this file, this file wins.
+
+> **Correction:** the October handoff says publication to GitHub "has not occurred" and needs approval. That is out of date: this repository has been **public on GitHub since 16 Oct 2026** (initial commit `3997dea`).
+
+## 1. Summary
+
+Local, supervised demo: upload synthetic PDF/TXT documents, ask questions, get answers whose citations and exact quote substrings are validated against retrieved passages; abstains when evidence is insufficient. Not deployed, by design.
+
+| Layer | Technology |
+|---|---|
+| API | FastAPI 0.133 / Starlette 1.3.1 on `127.0.0.1:8001` (`rag_demo/`) |
+| PDF parsing | `pypdf` 6.21.4 in a separate worker process (`pdf_worker.py`) |
+| Storage | PostgreSQL + pgvector (local Docker), `rag_demo/schema.sql` |
+| Models | Gemini `gemini-embedding-001` (768-d) and `gemini-3.5-flash-lite` |
+| UI | React 18 + Vite 6.4.6 (`frontend/`, `rag-demo.html` on port 5174) |
+| CI / hosting | none |
+
+## 2. State (21 Dec 2026)
+
+- `main` was [`0f10d72`](https://github.com/Nithish-kumar-git/evidence-grounded-rag/commit/0f10d72) (22 Oct, Docker-daemon blocker notes) before this update.
+- 21 Dec: **vite 6.4.4 → 6.4.6** (critical dev-server RCE GHSA-p4f5-76q4-ffq7 and `server.fs.deny` bypass), **semver** patch, **pypdf 6.20.1 → 6.21.4** (12 CVEs).
+- Live end-to-end verification (Docker + Gemini) is still **blocked** on the local Docker daemon (Oct 2026 notes) — never completed.
+
+## 3. Tests (21 Dec 2026, local)
+
+| Check | Result |
+|---|---|
+| `python rag_demo/run_tests.py` (network blocked, fakes) | 77 tests OK; mock retrieval Hit@1 = 1.0 |
+| `npm --prefix frontend test` | 10/10 |
+| `npm --prefix frontend run build` | OK |
+| `npm audit` | 0 vulnerabilities |
+| `pip-audit` (direct pins) | clean. No transitive Python lock is committed, so transitive deps are not audited. |
+
+## 4. Outstanding work
+
+1. Restore Docker Desktop and run one live verification (pgvector + Gemini) with a dedicated demo key.
+2. Add a short demo video or screenshots to the README for recruiters.
+3. Collapse the session-log sections of the October handoff into `docs/history/`.
+4. Add a minimal CI workflow (backend tests + frontend test/build + audits).
+5. Commit a hashed Python lock (`pip-compile --generate-hashes`).
+6. Finora's `rag_demo/` is a copy of this code; keep this repo canonical.
+
+## 5. Development
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r rag_demo/requirements.txt
+npm --prefix frontend ci
+.\.venv\Scripts\python.exe rag_demo/run_tests.py
+npm --prefix frontend test
+```
+
+Live mode needs a local pgvector database and a Gemini key in the environment (see `rag_demo/README.md`); never commit keys or use real personal documents.
+
+## 6. Known limitations / risks
+
+Retrieval threshold (0.65) is uncalibrated; citation validation proves quotes exist, not that answers are semantically correct; single-user local auth only.
+
+## 7. Links
+
+[Repository](https://github.com/Nithish-kumar-git/evidence-grounded-rag) · [MASTER_PROJECT_STATUS](https://github.com/Nithish-kumar-git/Nithish-kumar-git/blob/main/docs/MASTER_PROJECT_STATUS.md) · Local working copies: see master status (Desktop copy holds an uncommitted handoff edit).

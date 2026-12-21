@@ -9,6 +9,8 @@ This repository was extracted from approved RAG work without the Finance Tracker
 application or its history. It is for supervised local demonstrations, not
 production use. No deployment configuration or public deployment is included.
 
+> **Status, 21 Dec 2026:** public on GitHub, local-only demo, dependencies patched (vite 6.4.6, pypdf 6.21.4; npm audit 0, 77 backend + 10 frontend tests passing). Live Docker/Gemini verification still pending. See **[docs/PROJECT_HANDOFF.md](docs/PROJECT_HANDOFF.md)**.
+
 ## Install and check
 
 Requires Python 3.12+ and Node.js 22+. Run from this repository's root. Create the
