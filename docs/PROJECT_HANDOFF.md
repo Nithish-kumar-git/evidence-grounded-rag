@@ -60,4 +60,4 @@ Retrieval threshold (0.65) is uncalibrated; citation validation proves quotes ex
 
 ## 7. Links
 
-[Repository](https://github.com/Nithish-kumar-git/evidence-grounded-rag) · [MASTER_PROJECT_STATUS](https://github.com/Nithish-kumar-git/Nithish-kumar-git/blob/main/docs/MASTER_PROJECT_STATUS.md) · Local working copies: see master status (Desktop copy holds an uncommitted handoff edit).
+[Repository](https://github.com/Nithish-kumar-git/evidence-grounded-rag) · ecosystem overview: the owner's private `MASTER_PROJECT_STATUS.md` · Local working copies: see master status (Desktop copy holds an uncommitted handoff edit).
