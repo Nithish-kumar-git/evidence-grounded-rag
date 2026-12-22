@@ -36,6 +36,9 @@ Local, supervised demo: upload synthetic PDF/TXT documents, ask questions, get a
 ## 4. Outstanding work
 
 1. Restore Docker Desktop and run one live verification (pgvector + Gemini) with a dedicated demo key.
+   - **Requirements:** Docker Desktop running (Postgres + pgvector), a Gemini API key entered through the README's private prompt (never committed), owner approval of paid calls, and cleanup afterwards (delete the evaluation documents and the container).
+   - **Size:** `rag_demo/evaluation/corpus.json` is synthetic only: 30 questions and an ~8.7 KB corpus. Each question makes 1 query embedding and 1 generation (top-5 chunks of 900 characters; about 2,000 input and 400 output tokens).
+   - **Cost estimate (22 Dec 2026):** about 60k input and 12k output tokens per full run. At Google's listed Flash-Lite prices (input about $0.30 per 1M tokens; pages disagree, so check before running), that is **under $0.05 per run**. The free tier may cover it.
 2. Add a short demo video or screenshots to the README for recruiters.
 3. Collapse the session-log sections of the October handoff into `docs/history/`.
 4. Add a minimal CI workflow (backend tests + frontend test/build + audits).
