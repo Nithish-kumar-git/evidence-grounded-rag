@@ -88,7 +88,7 @@ export function RagDemo() {
               <button disabled={!file || !synthetic}>Upload and index</button></fieldset></form>
           <div className="actions"><h3>Your demo documents</h3><button className="secondary" disabled={Boolean(busy)} onClick={() => run('Refreshing document list', publish => list(token, publish))}>Refresh list</button></div>
           {!documents.length && <p>No indexed documents. Upload a synthetic fixture first.</p>}
-          <ul>{documents.map(document => <li key={document.id}><span>{document.filename} <small>({document.chunks} chunks)</small></span>
+          <ul>{documents.map(document => <li key={document.id}><span>{document.filename} <small>({document.chunks} {document.chunks === 1 ? 'chunk' : 'chunks'})</small></span>
             <button className="secondary" disabled={Boolean(busy)} aria-label={`Delete synthetic document ${document.filename}`} onClick={() => {
               if (!window.confirm('Delete this synthetic demo document and its chunks?')) return
               run('Deleting synthetic document', async publish => { await demoRequest(`/rag/documents/${document.id}`, { method: 'DELETE', token });

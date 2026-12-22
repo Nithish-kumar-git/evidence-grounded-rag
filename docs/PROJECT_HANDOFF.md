@@ -1,6 +1,6 @@
 # Evidence-Grounded RAG — project handoff
 
-**Last updated: 21 December 2026.** Start here. The long session record [RAG_PROJECT_HANDOFF.md](RAG_PROJECT_HANDOFF.md) (Oct 2026) and the operator guide [rag_demo/README.md](../rag_demo/README.md) hold the detail. Where they disagree with this file, this file wins.
+**Last updated: 22 December 2026.** Start here. The long session record [RAG_PROJECT_HANDOFF.md](RAG_PROJECT_HANDOFF.md) (Oct 2026) and the operator guide [rag_demo/README.md](../rag_demo/README.md) hold the detail. Where they disagree with this file, this file wins.
 
 > **Correction:** the October handoff says publication to GitHub "has not occurred" and needs approval. That is out of date: this repository has been **public on GitHub since 16 Oct 2026** (initial commit `3997dea`).
 
@@ -15,7 +15,7 @@ Local, supervised demo: upload synthetic PDF/TXT documents, ask questions, get a
 | Storage | PostgreSQL + pgvector (local Docker), `rag_demo/schema.sql` |
 | Models | Gemini `gemini-embedding-001` (768-d) and `gemini-3.5-flash-lite` |
 | UI | React 18 + Vite 6.4.6 (`frontend/`, `rag-demo.html` on port 5174) |
-| CI / hosting | none |
+| CI / hosting | GitHub Actions `ci.yml` (offline tests, build, audits) / no hosting |
 
 ## 2. State (21 Dec 2026)
 
@@ -39,11 +39,8 @@ Local, supervised demo: upload synthetic PDF/TXT documents, ask questions, get a
    - **Requirements:** Docker Desktop running (Postgres + pgvector), a Gemini API key entered through the README's private prompt (never committed), owner approval of paid calls, and cleanup afterwards (delete the evaluation documents and the container).
    - **Size:** `rag_demo/evaluation/corpus.json` is synthetic only: 30 questions and an ~8.7 KB corpus. Each question makes 1 query embedding and 1 generation (top-5 chunks of 900 characters; about 2,000 input and 400 output tokens).
    - **Cost estimate (22 Dec 2026):** about 60k input and 12k output tokens per full run. At Google's listed Flash-Lite prices (input about $0.30 per 1M tokens; pages disagree, so check before running), that is **under $0.05 per run**. The free tier may cover it.
-2. Add a short demo video or screenshots to the README for recruiters.
-3. Collapse the session-log sections of the October handoff into `docs/history/`.
-4. Add a minimal CI workflow (backend tests + frontend test/build + audits).
-5. Commit a hashed Python lock (`pip-compile --generate-hashes`).
-6. Finora's `rag_demo/` is a copy of this code; keep this repo canonical.
+2. Commit a hashed Python lock (`pip-compile --generate-hashes`).
+3. Finora's `rag_demo/` is a copy of this code; keep this repo canonical.
 
 ## 5. Development
 
