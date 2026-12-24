@@ -9,11 +9,13 @@ _UPLOAD_SLOT = BoundedSemaphore(1)
 
 
 class RagService:
+    upload_wait_seconds = 0  # The local demo refuses a second upload at once.
+
     def __init__(self, repository, provider, settings):
         self.repository, self.provider, self.settings = repository, provider, settings
 
     def upload(self, owner, filename, content_type, content):
-        if not _UPLOAD_SLOT.acquire(blocking=False):
+        if not _UPLOAD_SLOT.acquire(timeout=self.upload_wait_seconds):
             raise Conflict("Another demo upload is processing; try again later")
         try:
             deadline = time.monotonic() + self.settings.upload_seconds
@@ -23,19 +25,23 @@ class RagService:
 
             # Cheap preflight before parsing/provider calls; SQL still atomically
             # enforces quota at insertion, including concurrent processes.
-            if len(self.repository.list_documents(owner)) >= 20:
-                raise Conflict("Demo limit is 20 documents per account")
+            if len(self.repository.list_documents(owner)) >= self.settings.max_documents:
+                raise Conflict(f"Demo limit is {self.settings.max_documents} documents per account")
             pages = extract_pages(filename, content_type, content, self.settings)
             chunks = chunk_pages(pages, self.settings)
-            vectors = []
-            for chunk in chunks:
-                check_deadline()
-                vectors.append(checked_vector(self.provider.embed(chunk.text), self.settings.dimensions))
+            vectors = self.embed_chunks(chunks, check_deadline)
             check_deadline()
             # No insertion after an exhausted budget or partial embeddings.
             return self.repository.add_document(owner, filename, chunks, vectors)
         finally:
             _UPLOAD_SLOT.release()
+
+    def embed_chunks(self, chunks, check_deadline):
+        vectors = []
+        for chunk in chunks:
+            check_deadline()
+            vectors.append(checked_vector(self.provider.embed(chunk.text), self.settings.dimensions))
+        return vectors
 
     def ask(self, owner, question, document_ids=None):
         # Ownership preflight avoids calling providers for foreign document IDs.
