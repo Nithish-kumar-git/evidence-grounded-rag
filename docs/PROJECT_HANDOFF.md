@@ -6,12 +6,12 @@
 
 ## 1. Summary
 
-Local, supervised demo: upload synthetic PDF/TXT documents, ask questions, get answers whose citations and exact quote substrings are validated against retrieved passages; abstains when evidence is insufficient. Not deployed, by design.
+Local, supervised demo: upload synthetic PDF/TXT documents, ask questions, get answers whose citations and exact quote substrings are validated against retrieved passages; abstains when evidence is insufficient. The local demo stays loopback-only. A separate hosted version for visitors is described in [PUBLIC_DEMO.md](PUBLIC_DEMO.md).
 
 | Layer | Technology |
 |---|---|
 | API | FastAPI 0.133 / Starlette 1.3.1 on `127.0.0.1:8001` (`rag_demo/`) |
-| PDF parsing | `pypdf` 6.21.4 in a separate worker process (`pdf_worker.py`) |
+| PDF parsing | `pypdf` 7.4.2 in a separate worker process (`pdf_worker.py`) |
 | Storage | PostgreSQL + pgvector (local Docker), `rag_demo/schema.sql` |
 | Models | Gemini `gemini-embedding-001` (768-d) and `gemini-3.5-flash-lite` |
 | UI | React 18 + Vite 6.4.6 (`frontend/`, `rag-demo.html` on port 5174) |
@@ -21,6 +21,7 @@ Local, supervised demo: upload synthetic PDF/TXT documents, ask questions, get a
 
 - `main` was [`0f10d72`](https://github.com/Nithish-kumar-git/evidence-grounded-rag/commit/0f10d72) (22 Oct, Docker-daemon blocker notes) before this update.
 - 21 Dec: **vite 6.4.4 → 6.4.6** (critical dev-server RCE GHSA-p4f5-76q4-ffq7 and `server.fs.deny` bypass), **semver** patch, **pypdf 6.20.1 → 6.21.4** (12 CVEs).
+- 24 Dec: **pypdf 6.21.4 → 7.4.2** (CVE-2026-150312, plus later memory limits for hostile PDFs).
 - Live end-to-end verification (Docker + Gemini) is still **blocked** on the local Docker daemon (Oct 2026 notes) — never completed.
 
 ## 3. Tests (21 Dec 2026, local)

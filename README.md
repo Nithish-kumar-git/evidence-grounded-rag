@@ -41,8 +41,9 @@ flowchart LR
 
 ## Limits
 
-This is a supervised local demo, not a production service, and there is no public
-deployment. Use synthetic documents only. The retrieval threshold is uncalibrated,
+This is a demo, not a production service. It runs locally, and a hosted version for
+visitors has its own limits and privacy rules ([details](docs/PUBLIC_DEMO.md)). Use
+documents with nothing private in them. The retrieval threshold is uncalibrated,
 and a valid quote does not prove that an answer is correct. A full end-to-end run
 of this repository against live Gemini and pgvector is still pending.
 
@@ -90,6 +91,7 @@ cleanup after rehearsals.
 
 ## More detail
 
+- [Hosted public demo](docs/PUBLIC_DEMO.md): what visitors can do, limits, privacy and setup.
 - [Project handoff](docs/PROJECT_HANDOFF.md): current state and next steps.
 - [Operator guide](rag_demo/README.md): limits, configuration, database prerequisites, evaluation and cleanup.
 - [October 2026 session record](docs/RAG_PROJECT_HANDOFF.md): detailed history.
