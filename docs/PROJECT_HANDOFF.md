@@ -22,7 +22,7 @@ Local, supervised demo: upload synthetic PDF/TXT documents, ask questions, get a
 - `main` was [`0f10d72`](https://github.com/Nithish-kumar-git/evidence-grounded-rag/commit/0f10d72) (22 Oct, Docker-daemon blocker notes) before this update.
 - 21 Dec: **vite 6.4.4 → 6.4.6** (critical dev-server RCE GHSA-p4f5-76q4-ffq7 and `server.fs.deny` bypass), **semver** patch, **pypdf 6.20.1 → 6.21.4** (12 CVEs).
 - 24 Dec: **pypdf 6.21.4 → 7.4.2** (CVE-2026-150312, plus later memory limits for hostile PDFs).
-- Live end-to-end verification (Docker + Gemini) is still **blocked** on the local Docker daemon (Oct 2026 notes) — never completed.
+- Live end-to-end verification (Docker + Gemini) is still **blocked** on the local Docker daemon (Oct 2026 notes) — never completed locally. The hosted demo passed a live check with Gemini and Neon pgvector on 24 Dec 2026.
 
 ## 3. Tests (21 Dec 2026, local)
 

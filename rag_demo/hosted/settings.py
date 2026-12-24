@@ -10,6 +10,9 @@ from ..config import Settings
 class PublicSettings(Settings):
     # Tighter than the local demo, so one visitor cannot use up the free quota.
     max_chunks: int = 40
+    # Set from live Gemini scores on the sample documents: answerable questions reached 0.62 or
+    # more and off-topic ones stayed near 0.5. The model still abstains on what gets through.
+    min_score: float = 0.55
     max_documents: int = 3
     upload_seconds: float = 45
     session_seconds: int = 2 * 3600

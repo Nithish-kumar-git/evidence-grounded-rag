@@ -34,6 +34,13 @@ Code: `rag_demo/hosted/` (API), `frontend/public-demo/` (page), `index.py` and
 - Google may use free-tier text to improve its products. The page says so, and an
   upload needs the visitor's confirmation that nothing in it is private.
 
+## Retrieval threshold
+
+Passages scoring below 0.55 are not given to the model (`RAG_PUBLIC_MIN_SCORE`). This comes
+from ten questions asked on 24 December 2026 against the sample documents with live Gemini:
+off-topic questions peaked at 0.51, and "How many leave days can I carry over to next year?"
+at 0.62, which the local demo's 0.65 wrongly rejected. It is a small check, not a calibration.
+
 ## Set up from scratch
 
 1. Create an empty Neon database named `rag_public_demo`. Create the app role with SQL,

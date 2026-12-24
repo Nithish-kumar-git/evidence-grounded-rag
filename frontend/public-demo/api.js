@@ -14,7 +14,7 @@ async function send(path, { method = 'GET', token, json, file, fetchImpl, deadli
   let response
   try {
     response = await fetchImpl(file ? `${path}?filename=${encodeURIComponent(file.name)}` : path, {
-      method, headers, body: file || (json && JSON.stringify(json)), cache: 'no-store', credentials: 'omit',
+      method, headers, body: file || (json && JSON.stringify(json)), cache: 'no-store', credentials: 'same-origin',
       signal: AbortSignal.timeout(deadlineMs),
     })
   } catch (error) {

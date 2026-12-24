@@ -43,9 +43,10 @@ flowchart LR
 
 This is a demo, not a production service. It runs locally, and a hosted version for
 visitors has its own limits and privacy rules ([details](docs/PUBLIC_DEMO.md)). Use
-documents with nothing private in them. The retrieval threshold is uncalibrated,
-and a valid quote does not prove that an answer is correct. A full end-to-end run
-of this repository against live Gemini and pgvector is still pending.
+documents with nothing private in them. A valid quote does not prove that an
+answer is correct, and the retrieval threshold is not calibrated beyond a
+[small check](docs/PUBLIC_DEMO.md#retrieval-threshold). The hosted version was tested
+against live Gemini and pgvector on 24 December 2026; the local one was not.
 
 ## Install and check
 
