@@ -12,10 +12,10 @@ from fastapi.testclient import TestClient
 import httpx
 
 from rag_demo.pipeline import GeminiProvider, ProviderBusy, ProviderUnavailable, chunk_pages, extract_pages
-from rag_demo.public.app import create_public_app
-from rag_demo.public.repository import SAMPLE_OWNER, LimitReached
-from rag_demo.public.service import SAMPLES, PublicService
-from rag_demo.public.settings import PublicSettings, from_environment, validate_hosted_database
+from rag_demo.hosted.app import create_public_app
+from rag_demo.hosted.repository import SAMPLE_OWNER, LimitReached
+from rag_demo.hosted.service import SAMPLES, PublicService
+from rag_demo.hosted.settings import PublicSettings, from_environment, validate_hosted_database
 from rag_demo.tests.fakes import MemoryRepository, SyntheticProvider
 
 SETTINGS = PublicSettings(dimensions=128, database_url="postgresql://rag_app:synthetic@db.neon.tech/rag_public_demo")

@@ -1,5 +1,5 @@
 """Regenerate the sample PDFs. Development only: pip install reportlab, then
-python -m rag_demo.public.make_samples
+python -m rag_demo.hosted.make_samples
 
 Every company, product, person and number here is invented.
 """

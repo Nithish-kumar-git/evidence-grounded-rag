@@ -10,7 +10,7 @@ const output = path('../public')
 const samples = {
   name: 'copy-sample-documents',
   apply: 'build',
-  closeBundle() { cpSync(path('../rag_demo/public/samples'), `${output}/samples`, { recursive: true }) },
+  closeBundle() { cpSync(path('../rag_demo/hosted/samples'), `${output}/samples`, { recursive: true }) },
 }
 
 export default defineConfig({

@@ -1,7 +1,7 @@
 # Hosted public demo
 
 The same pipeline as the local demo, with anonymous visitors instead of accounts.
-Code: `rag_demo/public/` (API), `frontend/public-demo/` (page), `index.py` and
+Code: `rag_demo/hosted/` (API), `frontend/public-demo/` (page), `index.py` and
 `vercel.json` (hosting). The local demo is unchanged and stays loopback-only.
 
 | Part | Where |
@@ -39,13 +39,13 @@ Code: `rag_demo/public/` (API), `frontend/public-demo/` (page), `index.py` and
 1. Create an empty Neon database named `rag_public_demo`. Create the app role with SQL,
    not in the Neon console, because console roles can bypass row-level security:
    `CREATE ROLE rag_app LOGIN PASSWORD '...' NOBYPASSRLS;`
-2. As the database owner, apply `rag_demo/schema.sql`, then `rag_demo/public/schema_public.sql`.
+2. As the database owner, apply `rag_demo/schema.sql`, then `rag_demo/hosted/schema_public.sql`.
 3. In Vercel, set two sensitive variables: `RAG_PUBLIC_DATABASE_URL` (the pooled
    connection string for `rag_app`, ending in `?sslmode=require`) and `RAG_GEMINI_API_KEY`.
 4. Deploy, then open `/rag/status`. It reports the database, whether a key is set, and
    how many samples are indexed.
 
-To replace a sample document, change `rag_demo/public/make_samples.py`, run it, and
+To replace a sample document, change `rag_demo/hosted/make_samples.py`, run it, and
 delete the old row from `rag_demo.documents`. A changed file with the same name is not
 re-indexed by itself.
 

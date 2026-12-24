@@ -6,7 +6,7 @@
   "functions": {
     "index.py": {
       "maxDuration": 60,
-      "excludeFiles": "{frontend/**,docs/**,public/**,rag_demo/tests/**,rag_demo/evaluation/**}"
+      "excludeFiles": "{frontend/**,docs/**,rag_demo/tests/**,rag_demo/evaluation/**}"
     }
   },
   "schedules": {
@@ -15,6 +15,7 @@
       "path": "/rag/cleanup"
     }
   },
+  "rewrites": [{ "source": "/", "destination": "/index.html" }],
   "headers": [
     {
       "source": "/(.*)",

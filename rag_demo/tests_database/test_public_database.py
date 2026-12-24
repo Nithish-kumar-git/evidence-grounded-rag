@@ -15,8 +15,8 @@ from psycopg import conninfo, errors, sql
 
 from rag_demo.auth import token_hash
 from rag_demo.pipeline import Chunk
-from rag_demo.public.repository import SAMPLE_OWNER, LimitReached, PublicRepository
-from rag_demo.public.settings import PublicSettings
+from rag_demo.hosted.repository import SAMPLE_OWNER, LimitReached, PublicRepository
+from rag_demo.hosted.settings import PublicSettings
 
 ADMIN = os.environ["RAG_TEST_ADMIN_URL"]
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,7 +38,7 @@ class PublicDatabaseTests(unittest.TestCase):
         cls.owner_url = conninfo.make_conninfo(ADMIN, dbname=cls.name)
         with psycopg.connect(cls.owner_url) as conn:
             conn.execute((ROOT / "schema.sql").read_text(encoding="utf-8"))
-            conn.execute((ROOT / "public" / "schema_public.sql").read_text(encoding="utf-8"))
+            conn.execute((ROOT / "hosted" / "schema_public.sql").read_text(encoding="utf-8"))
         url = conninfo.make_conninfo(ADMIN, dbname=cls.name, user="rag_app", password=password)
         cls.repo = PublicRepository(replace(PublicSettings(), database_url=url))
 
