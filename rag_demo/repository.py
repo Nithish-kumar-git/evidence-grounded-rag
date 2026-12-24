@@ -67,8 +67,8 @@ class PostgresRepository:
             # Serialize account uploads to enforce a small local-demo quota.
             conn.execute("SELECT id FROM rag_demo.accounts WHERE id=%s FOR UPDATE", (owner,))
             count = conn.execute("SELECT COUNT(*) AS n FROM rag_demo.documents WHERE owner_id=%s", (owner,)).fetchone()["n"]
-            if count >= 20:
-                raise Conflict("Demo limit is 20 documents per account")
+            if count >= self.settings.max_documents:
+                raise Conflict(f"Demo limit is {self.settings.max_documents} documents per account")
             conn.execute("INSERT INTO rag_demo.documents (id, owner_id, filename, model, dimensions) VALUES (%s,%s,%s,%s,%s)",
                          (document, owner, filename, self.settings.embedding_model, self.settings.dimensions))
             for chunk, vector in zip(chunks, vectors, strict=True):

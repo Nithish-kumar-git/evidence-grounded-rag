@@ -17,6 +17,7 @@ class Settings:
     max_bytes: int = 2 * 1024 * 1024
     max_chars: int = 100_000
     max_chunks: int = 160
+    max_documents: int = 20
     max_pdf_pages: int = 40
     max_pdf_stream_bytes: int = 2 * 1024 * 1024
     max_pdf_total_stream_bytes: int = 8 * 1024 * 1024
@@ -36,7 +37,7 @@ class Settings:
             raise ValueError("Models must be explicit")
         # Hard ceilings: callers may tighten limits, never disable them.
         limits = ((self.max_bytes, 2 * 1024 * 1024), (self.max_chars, 100_000),
-                  (self.max_chunks, 160), (self.max_pdf_pages, 40),
+                  (self.max_chunks, 160), (self.max_documents, 20), (self.max_pdf_pages, 40),
                   (self.max_pdf_stream_bytes, 2 * 1024 * 1024),
                   (self.max_pdf_total_stream_bytes, 8 * 1024 * 1024),
                   (self.pdf_memory_bytes, 256 * 1024 * 1024))

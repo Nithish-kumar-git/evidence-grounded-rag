@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 import importlib.util
 import json
+import logging
 import math
 import os
 from pathlib import Path, PurePath
@@ -18,12 +19,18 @@ class ProviderUnavailable(Exception):
     pass
 
 
+class ProviderBusy(ProviderUnavailable):
+    """The provider's rate or daily quota is used up (HTTP 429)."""
+
+
 @dataclass(frozen=True)
 class Chunk:
     text: str
     page: int
     ordinal: int
 
+
+logger = logging.getLogger(__name__)
 
 _PDF_SLOT = BoundedSemaphore(1)
 
@@ -42,7 +49,9 @@ def _extract_pdf(content, settings):
         worker = Path(__file__).with_name("pdf_worker.py")
         # Only an OS runtime setting is inherited. Keys, DB URLs and Python startup
         # overrides are not passed to the parser. -I also ignores user site paths.
-        environment = {"SystemRoot": os.environ["SystemRoot"]} if os.name == "nt" else {}
+        # Some hosts (AWS Lambda style runtimes) need the loader path to start Python.
+        inherited = "SystemRoot" if os.name == "nt" else "LD_LIBRARY_PATH"
+        environment = {inherited: os.environ[inherited]} if inherited in os.environ else {}
         try:
             result = subprocess.run(
                 [sys.executable, "-I", "-B", str(worker), str(Path(spec.origin).parent.parent), json.dumps(limits)],
@@ -104,7 +113,7 @@ def chunk_pages(pages, settings):
             end = min(start + settings.chunk_size, len(text))
             chunks.append(Chunk(text[start:end], page_number, len(chunks)))
             if len(chunks) > settings.max_chunks:
-                raise InvalidDocument("Document produces too many chunks")
+                raise InvalidDocument("Document is too long for this demo")
             if end == len(text):
                 break
             start = end - settings.overlap
@@ -176,17 +185,44 @@ class GeminiProvider:
                                        headers={"x-goog-api-key": self.settings.api_key}, json=body)
                 response.raise_for_status()
                 return response.json()
-        except Exception:
+        except httpx.HTTPStatusError as error:
+            # Status only: provider bodies can echo document text.
+            status = error.response.status_code
+            logger.warning("Gemini %s on %s returned HTTP %s", operation, model, status)
+            if status == 429:
+                raise ProviderBusy("Gemini quota reached; retry later") from None
+            raise ProviderUnavailable("Gemini request failed; retry after checking demo configuration") from None
+        except Exception as error:
+            logger.warning("Gemini %s on %s failed: %s", operation, model, type(error).__name__)
             raise ProviderUnavailable("Gemini request failed; retry after checking demo configuration") from None
 
-    def embed(self, text, query=False):
+    def _embedding_request(self, text, query=False):
         # Stable 001 task API. Models using a different contract must be explicitly
         # implemented before configuring them; never silently mix embedding spaces.
         if self.settings.embedding_model != "gemini-embedding-001":
             raise ProviderUnavailable("This adapter supports gemini-embedding-001 only")
-        body = {"model": "models/" + self.settings.embedding_model,
+        return {"model": "models/" + self.settings.embedding_model,
                 "content": {"parts": [{"text": text}]}, "outputDimensionality": self.settings.dimensions,
                 "taskType": "RETRIEVAL_QUERY" if query else "RETRIEVAL_DOCUMENT"}
+
+    def embed_documents(self, texts):
+        """Embed document chunks in one request (the API accepts up to 100)."""
+        if not 1 <= len(texts) <= 100:
+            raise ProviderUnavailable("Unsupported embedding batch size")
+        body = {"requests": [self._embedding_request(text) for text in texts]}
+        try:
+            result = self.transport(self.settings.embedding_model, "batchEmbedContents", body)
+            vectors = [checked_vector(item["values"], self.settings.dimensions) for item in result["embeddings"]]
+        except ProviderUnavailable:
+            raise
+        except Exception:
+            raise ProviderUnavailable("Invalid embedding response") from None
+        if len(vectors) != len(texts):
+            raise ProviderUnavailable("Invalid embedding response")
+        return vectors
+
+    def embed(self, text, query=False):
+        body = self._embedding_request(text, query)
         try:
             result = self.transport(self.settings.embedding_model, "embedContent", body)
             return checked_vector(result["embedding"]["values"], self.settings.dimensions)
