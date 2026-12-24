@@ -7,12 +7,14 @@ Ask questions about PDF and TXT documents and see the exact passages behind each
 answer. Every citation is checked against the retrieved text before it is shown,
 and the app declines to answer when the evidence is not there.
 
+**[Try the live demo](https://evidence-grounded-rag-liard.vercel.app/)** with the sample documents or your own PDF. No sign-in.
+
 **Stack:** Python, FastAPI, React, PostgreSQL with pgvector, Gemini
 
-![Three indexed sample documents, a question, the answer and its cited passage](docs/screenshots/demo.png)
+[![The demo answering a question about leave, with the supporting line highlighted in the employee handbook](docs/screenshots/demo.png)](https://evidence-grounded-rag-liard.vercel.app/)
 
-*Screenshot from the real UI and API running on the repository's offline test
-doubles with synthetic documents. It is not evidence of live Gemini output.*
+*The hosted demo's interface with a fictional document, showing an answer it gave with
+live Gemini.*
 
 ## How it works
 

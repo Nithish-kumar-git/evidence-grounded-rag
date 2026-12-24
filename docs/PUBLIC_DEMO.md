@@ -1,5 +1,7 @@
 # Hosted public demo
 
+Live at <https://evidence-grounded-rag-liard.vercel.app/>.
+
 The same pipeline as the local demo, with anonymous visitors instead of accounts.
 Code: `rag_demo/hosted/` (API), `frontend/public-demo/` (page), `index.py` and
 `vercel.json` (hosting). The local demo is unchanged and stays loopback-only.
