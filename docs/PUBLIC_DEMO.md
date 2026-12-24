@@ -27,7 +27,7 @@ Code: `rag_demo/hosted/` (API), `frontend/public-demo/` (page), `index.py` and
 - **Isolation:** files belong to a random visitor ID, enforced in the queries and by
   row-level security. `rag_app` cannot bypass it.
 - **Deletion:** sessions last two hours. Expired visitors and their text are deleted
-  when the next visitor arrives, and by a daily job (`/rag/cleanup`). Original files
+  when the next visitor arrives, and by an hourly job (`/rag/cleanup`). Original files
   are never stored. Neon can restore deleted rows for a further six hours.
 - **Network addresses** are never stored. The per-visitor counter is a keyed hash that
   changes daily and is deleted after about a week.

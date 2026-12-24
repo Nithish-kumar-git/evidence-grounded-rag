@@ -1,21 +1,35 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "fastapi",
   "regions": ["sin1"],
-  "buildCommand": "npm --prefix frontend ci && npm --prefix frontend run build:public",
-  "functions": {
-    "index.py": {
-      "maxDuration": 60,
-      "excludeFiles": "{frontend/**,docs/**,rag_demo/tests/**,rag_demo/evaluation/**}"
+  "services": {
+    "page": {
+      "root": "frontend/",
+      "framework": "vite",
+      "buildCommand": "npm run build:public",
+      "outputDirectory": "dist-public"
+    },
+    "api": {
+      "root": "./",
+      "framework": "fastapi",
+      "entrypoint": "index:app",
+      "functions": {
+        "index.py": {
+          "maxDuration": 60,
+          "excludeFiles": "{frontend/**,docs/**,rag_demo/tests/**,rag_demo/tests_database/**,rag_demo/evaluation/**}"
+        }
+      }
     }
   },
+  "rewrites": [
+    { "source": "/rag/(.*)", "destination": { "service": "api" } },
+    { "source": "/(.*)", "destination": { "service": "page" } }
+  ],
   "schedules": {
     "cleanup": {
-      "schedule": "30 8 * * *",
+      "schedule": "20 * * * *",
       "path": "/rag/cleanup"
     }
   },
-  "rewrites": [{ "source": "/", "destination": "/index.html" }],
   "headers": [
     {
       "source": "/(.*)",

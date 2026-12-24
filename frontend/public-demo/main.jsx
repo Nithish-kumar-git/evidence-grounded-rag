@@ -86,7 +86,7 @@ function Upload({ client, documents, setDocuments, busy, run }) {
         <span>This file contains nothing private. Its text is sent to Google’s Gemini, which may use it to improve Google products.</span></label>
       <button disabled={!file || Boolean(problem) || !consent || Boolean(busy)}>{busy === 'Reading your document' ? 'Reading…' : 'Add document'}</button>
     </form>}
-    <p className="help">Only you can see your files. Your session lasts two hours. After that they can’t be opened, and they’re erased within a day.</p>
+    <p className="help">Only you can see your files. They’re erased when your two-hour session ends, or within about an hour after that.</p>
   </>
 }
 

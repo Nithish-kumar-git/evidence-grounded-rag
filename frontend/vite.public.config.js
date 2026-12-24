@@ -4,7 +4,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 const path = relative => fileURLToPath(new URL(relative, import.meta.url))
-const output = path('../public')
+const output = path('./dist-public')
 
 // The same PDFs that the server indexes, so a citation can open its source page.
 const samples = {

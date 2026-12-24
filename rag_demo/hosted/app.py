@@ -178,7 +178,7 @@ def create_public_app(settings=None, repository=None, provider=None):
 
     @app.post("/rag/cleanup")
     def cleanup():
-        # Called daily by Vercel. Safe for anyone to call: it only removes expired sessions.
+        # called hourly by Vercel. Safe for anyone to call: it only removes expired sessions.
         return {"removed": repo.purge()}
 
     return app
