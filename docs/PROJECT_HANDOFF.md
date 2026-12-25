@@ -1,12 +1,12 @@
 # Evidence-Grounded RAG — project handoff
 
-**Last updated: 22 December 2026.** Start here. The long session record [RAG_PROJECT_HANDOFF.md](RAG_PROJECT_HANDOFF.md) (Oct 2026) and the operator guide [rag_demo/README.md](../rag_demo/README.md) hold the detail. Where they disagree with this file, this file wins.
+**Last updated: 25 December 2026.** Start here. The long session record [RAG_PROJECT_HANDOFF.md](RAG_PROJECT_HANDOFF.md) (Oct 2026) and the operator guide [rag_demo/README.md](../rag_demo/README.md) hold the detail. Where they disagree with this file, this file wins.
 
 > **Correction:** the October handoff says publication to GitHub "has not occurred" and needs approval. That is out of date: this repository has been **public on GitHub since 16 Oct 2026** (initial commit `3997dea`).
 
 ## 1. Summary
 
-Local, supervised demo: upload synthetic PDF/TXT documents, ask questions, get answers whose citations and exact quote substrings are validated against retrieved passages; abstains when evidence is insufficient. The local demo stays loopback-only. A separate hosted version for visitors is described in [PUBLIC_DEMO.md](PUBLIC_DEMO.md).
+A document question-answering demo with a public hosted version and a local one. In the local version you upload synthetic PDF/TXT documents, ask questions and get answers whose citations and exact quote substrings are validated against retrieved passages; it abstains when evidence is insufficient. The local demo stays loopback-only. The hosted version is live at <https://evidence-grounded-rag-liard.vercel.app/>; its limits, privacy rules and setup are in [PUBLIC_DEMO.md](PUBLIC_DEMO.md).
 
 | Layer | Technology |
 |---|---|
@@ -15,16 +15,19 @@ Local, supervised demo: upload synthetic PDF/TXT documents, ask questions, get a
 | Storage | PostgreSQL + pgvector (local Docker), `rag_demo/schema.sql` |
 | Models | Gemini `gemini-embedding-001` (768-d) and `gemini-3.5-flash-lite` |
 | UI | React 18 + Vite 6.4.6 (`frontend/`, `rag-demo.html` on port 5174) |
-| CI / hosting | GitHub Actions `ci.yml` (offline tests, build, audits) / no hosting |
+| CI / hosting | GitHub Actions `ci.yml` (offline tests, build, audits) / Vercel, deployed on every push to `main`, with a separate Neon Postgres database |
 
-## 2. State (21 Dec 2026)
+## 2. State (25 Dec 2026)
 
-- `main` was [`0f10d72`](https://github.com/Nithish-kumar-git/evidence-grounded-rag/commit/0f10d72) (22 Oct, Docker-daemon blocker notes) before this update.
+- 24 Dec: public demo released ([PR #2](https://github.com/Nithish-kumar-git/evidence-grounded-rag/pull/2)).
+- 21 Dec: `main` was [`0f10d72`](https://github.com/Nithish-kumar-git/evidence-grounded-rag/commit/0f10d72) (22 Oct, Docker-daemon blocker notes) before this update.
 - 21 Dec: **vite 6.4.4 → 6.4.6** (critical dev-server RCE GHSA-p4f5-76q4-ffq7 and `server.fs.deny` bypass), **semver** patch, **pypdf 6.20.1 → 6.21.4** (12 CVEs).
 - 24 Dec: **pypdf 6.21.4 → 7.4.2** (CVE-2026-150312, plus later memory limits for hostile PDFs).
 - Live end-to-end verification (Docker + Gemini) is still **blocked** on the local Docker daemon (Oct 2026 notes) — never completed locally. The hosted demo passed a live check with Gemini and Neon pgvector on 24 Dec 2026.
 
-## 3. Tests (21 Dec 2026, local)
+## 3. Tests
+
+Latest recorded totals with the hosted demo (24 Dec 2026): **96 backend, 16 frontend, and 6 against a real pgvector database**. The table is the earlier local-demo run of 21 Dec.
 
 | Check | Result |
 |---|---|
@@ -61,4 +64,4 @@ Retrieval threshold (0.65) is uncalibrated; citation validation proves quotes ex
 
 ## 7. Links
 
-[Repository](https://github.com/Nithish-kumar-git/evidence-grounded-rag) · ecosystem overview: the owner's private `MASTER_PROJECT_STATUS.md` · Local working copies: see master status (Desktop copy holds an uncommitted handoff edit).
+[Repository](https://github.com/Nithish-kumar-git/evidence-grounded-rag) · [changelog](../CHANGELOG.md) · ecosystem overview: the owner's private `MASTER_PROJECT_STATUS.md` · Local working copies: see master status (Desktop copy holds an uncommitted handoff edit).

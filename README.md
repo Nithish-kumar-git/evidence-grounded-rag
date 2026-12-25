@@ -9,6 +9,8 @@ and the app declines to answer when the evidence is not there.
 
 **[Try the live demo](https://evidence-grounded-rag-liard.vercel.app/)** with the sample documents or your own PDF. No sign-in.
 
+[Case study](https://nithish-portfolio-seven.vercel.app/work/rag/) · [Project handoff](docs/PROJECT_HANDOFF.md) · [Changelog](CHANGELOG.md)
+
 **Stack:** Python, FastAPI, React, PostgreSQL with pgvector, Gemini
 
 [![The demo answering a question about leave, with the supporting line highlighted in the employee handbook](docs/screenshots/demo.png)](https://evidence-grounded-rag-liard.vercel.app/)
